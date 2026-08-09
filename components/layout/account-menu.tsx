@@ -154,7 +154,7 @@ export function AccountMenu({ user }: { user: AccountMenuUser }) {
           </div>
 
           <div className="border-t border-border/70 py-1">
-            <Link
+            <a
               href="/api/auth/signout"
               role="menuitem"
               className="flex items-center gap-2.5 px-3 py-2 text-sm text-muted-foreground transition hover:bg-secondary/60 hover:text-foreground"
@@ -162,7 +162,7 @@ export function AccountMenu({ user }: { user: AccountMenuUser }) {
             >
               <LogOut className="size-3.5" />
               Sign out
-            </Link>
+            </a>
           </div>
         </div>
       )}

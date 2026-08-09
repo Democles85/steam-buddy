@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 
 import { getDb, schema } from "@/db";
+import { getEnv } from "@/lib/env";
 
 import {
   clearSessionCookie,
@@ -23,6 +24,12 @@ export {
   SESSION_COOKIE,
   buildSteamLoginUrl,
 };
+
+/** Full Steam OpenID URL for browser redirects (never fetch via Next.js Link/RSC). */
+export function getSteamLoginRedirectUrl(): string {
+  const { APP_URL } = getEnv();
+  return buildSteamLoginUrl(`${APP_URL}/api/auth/callback`);
+}
 
 export async function completeSteamLogin(
   searchParams: URLSearchParams,

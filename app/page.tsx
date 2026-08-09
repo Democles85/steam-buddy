@@ -49,10 +49,11 @@ export default async function HomePage({
               </Button>
             ) : (
               <Button asChild size="lg">
-                <Link href="/api/auth/steam">
+                {/* Plain <a>: Next.js Link would RSC-fetch the redirect and hit Steam CORS. */}
+                <a href="/api/auth/steam">
                   <Gamepad2 />
                   Sign in with Steam
-                </Link>
+                </a>
               </Button>
             )}
             <Button asChild variant="outline" size="lg">

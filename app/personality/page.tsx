@@ -1,14 +1,14 @@
 import { redirect } from "next/navigation";
 
 import { getGamingPersonalityAction } from "@/lib/actions/personality";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, getSteamLoginRedirectUrl } from "@/lib/auth";
 import { PersonalityProfile } from "@/components/personality/personality-profile";
 
 export const dynamic = "force-dynamic";
 
 export default async function PersonalityPage() {
   const user = await getSessionUser();
-  if (!user) redirect("/api/auth/steam");
+  if (!user) redirect(getSteamLoginRedirectUrl());
 
   const data = await getGamingPersonalityAction();
   if (!data) {

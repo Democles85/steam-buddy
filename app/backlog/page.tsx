@@ -5,14 +5,14 @@ import {
   getOrRefreshBacklogRecommendationAction,
 } from "@/lib/actions/backlog";
 import type { RecommendationDto } from "@/lib/actions/recommendations";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, getSteamLoginRedirectUrl } from "@/lib/auth";
 import { BacklogDashboard } from "@/components/backlog/backlog-dashboard";
 
 export const dynamic = "force-dynamic";
 
 export default async function BacklogPage() {
   const user = await getSessionUser();
-  if (!user) redirect("/api/auth/steam");
+  if (!user) redirect(getSteamLoginRedirectUrl());
 
   const result = await getBacklogHealthAction();
   if (!result.ok) {

@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { buildSteamLoginUrl } from "@/lib/auth";
-import { getEnv } from "@/lib/env";
+import { getSteamLoginRedirectUrl } from "@/lib/auth";
 
 export async function GET() {
-  const { APP_URL } = getEnv();
-  const returnTo = `${APP_URL}/api/auth/callback`;
-  return NextResponse.redirect(buildSteamLoginUrl(returnTo));
+  // Must be a full document navigation (plain <a>), not Next.js <Link>/RSC fetch.
+  return NextResponse.redirect(getSteamLoginRedirectUrl());
 }
