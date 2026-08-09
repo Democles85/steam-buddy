@@ -10,7 +10,7 @@ import Link from "next/link";
 
 import { getSessionUser } from "@/lib/auth";
 import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
-import { BrandMark } from "@/components/brand/logo";
+import { BrandLockup } from "@/components/brand/logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -26,12 +26,11 @@ export default async function HomePage({
     <div className="space-y-16">
       <section className="animate-rise grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div className="space-y-6">
-          <div className="flex items-center gap-3">
-            <BrandMark className="size-10" />
-            <p className="font-display text-sm uppercase tracking-[0.2em] text-primary">
-              {APP_NAME}
-            </p>
-          </div>
+          <BrandLockup
+            sparkles
+            markClassName="size-14 md:size-16"
+            wordmarkClassName="text-2xl md:text-3xl"
+          />
           <h1 className="max-w-xl font-display text-4xl leading-tight md:text-5xl">
             {APP_TAGLINE}
           </h1>

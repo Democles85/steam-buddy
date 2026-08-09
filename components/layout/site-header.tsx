@@ -2,8 +2,7 @@ import { Gamepad2, Library, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 import { getSessionUser } from "@/lib/auth";
-import { APP_NAME } from "@/lib/brand";
-import { BrandMark } from "@/components/brand/logo";
+import { BrandLockup } from "@/components/brand/logo";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { Button } from "@/components/ui/button";
 
@@ -12,13 +11,15 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
         <Link
           href={user ? "/dashboard" : "/"}
-          className="font-display flex items-center gap-2.5 text-lg tracking-tight"
+          className="inline-flex min-w-0 items-center"
         >
-          <BrandMark />
-          <span>{APP_NAME}</span>
+          <BrandLockup
+            markClassName="size-10"
+            wordmarkClassName="text-xl"
+          />
         </Link>
 
         <nav className="flex h-9 items-center gap-2">
